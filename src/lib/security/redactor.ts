@@ -31,7 +31,7 @@ export function redactPII(text: string): string {
     // Pattern: Indian context (+91 or 91 optional) followed by 10 digits starting with 6-9
     // Fixed: Handle optional '+' correctly so it doesn't get left behind.
     redacted = redacted.replace(
-        /(?:\+?91|0)?[6-9]\d{9}\b/g,
+        /(?<!\d)(?:\+?91|0)?[6-9]\d{9}\b/g,
         '[MOBILE]'
     );
 

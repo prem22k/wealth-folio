@@ -6,10 +6,6 @@ import { GROQ_FAST_MODEL } from '@/lib/ai/model';
 import { Transaction } from '@/types/schema';
 import { isBefore, parseISO } from 'date-fns';
 
-const groq = new Groq({
-    apiKey: process.env.GROQ_API_KEY,
-});
-
 // --- 1. Zod Schemas ---
 
 const AmountFilterSchema = z.object({
@@ -62,6 +58,7 @@ export async function generateTransactionFilter(userQuery: string): Promise<Smar
     `;
 
     try {
+        const groq = new Groq({ apiKey: process.env.GROQ_API_KEY });
         const completion = await groq.chat.completions.create({
             messages: [
                 { role: 'system', content: systemPrompt },

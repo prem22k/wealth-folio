@@ -17,18 +17,15 @@ export default function CTASection() {
                     Ready to unseal your <br />financial potential?
                 </h2>
                 <p className="text-slate-400 text-lg mb-10 max-w-xl mx-auto">
-                    Join the privacy-first financial revolution today. No credit card required, just your data and your device.
+                    Start with one bank statement. No credit card required.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <Link href="/register" className="px-10 py-5 rounded-xl bg-primary text-white font-bold text-lg hover:scale-105 transition-all indigo-glow min-w-[200px]">
                         Start Audit Free
                     </Link>
-                    <button className="px-10 py-5 rounded-xl border border-white/20 bg-white/5 text-white font-bold text-lg hover:bg-white/10 transition-all min-w-[200px]">
-                        Schedule a Demo
-                    </button>
                 </div>
                 <p className="mt-8 text-xs text-slate-500 font-medium uppercase tracking-[0.2em]">
-                    Local-first processing · 256-bit Encryption · No Data Mining
+                    Statements never stored · Personal details removed before AI
                 </p>
             </div>
         </section>
