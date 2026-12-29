@@ -350,7 +350,7 @@ export default function UnsealVault() {
                     <div className="mt-8 flex justify-center pt-6 border-t border-white/5">
                         <div className="flex items-center gap-2 text-[10px] text-gray-500 font-mono tracking-wider uppercase">
                             <Shield className="h-3 w-3" />
-                            <span>Zero-Knowledge Architecture</span>
+                            <span>Statements are never stored</span>
                         </div>
                     </div>
                 </div>
