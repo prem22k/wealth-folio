@@ -1,5 +1,5 @@
 import { type Transaction, toPaise } from '../../types/schema.ts';
-import { parse } from 'date-fns';
+import { format, parse } from 'date-fns';
 
 // We omit 'id' and 'userId' because the parser doesn't know about them. 
 // The caller (UI/Service) will inject them.
@@ -120,7 +120,7 @@ export function parseWithRegex(text: string): RegexParsedTransaction[] {
         const extracted = extractTransactionFromLine(line);
         if (extracted) {
             transactions.push({
-                date: extracted.date.toISOString().split('T')[0], // Return YYYY-MM-DD string
+                date: format(extracted.date, 'yyyy-MM-dd'), // Return YYYY-MM-DD string
                 description: extracted.description,
                 amount: extracted.amount, // Keeping as Rupees Float
                 type: extracted.type,

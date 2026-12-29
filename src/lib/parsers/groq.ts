@@ -1,5 +1,6 @@
 import Groq from 'groq-sdk';
 import { GROQ_MODEL } from '@/lib/ai/model';
+import { redactPII } from '@/lib/security/redactor';
 
 const groq = new Groq({
     apiKey: process.env.GROQ_API_KEY,
@@ -24,7 +25,7 @@ export function createGroqPrompts(text: string) {
 
     const userPrompt = `
     <bank_statement_text>
-    ${text.replace(/<\/bank_statement_text>/g, '<escaped_bank_statement_text>')}
+    ${redactPII(text).replace(/<\/bank_statement_text>/g, '<escaped_bank_statement_text>')}
     </bank_statement_text>
     `;
 

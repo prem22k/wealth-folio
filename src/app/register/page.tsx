@@ -225,12 +225,12 @@ export default function Register() {
                         <div className="flex items-center gap-4 py-3 px-4 rounded-lg bg-white/5 border border-white/5 w-full justify-center">
                             <div className="flex items-center gap-1.5">
                                 <span className="material-symbols-outlined text-green-400 text-sm">check_circle</span>
-                                <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">Bank-grade Encryption</span>
+                                <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">Sign-in by Firebase</span>
                             </div>
                             <div className="h-4 w-[1px] bg-white/10"></div>
                             <div className="flex items-center gap-1.5">
                                 <span className="material-symbols-outlined text-green-400 text-sm">check_circle</span>
-                                <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">No PII Storage</span>
+                                <span className="text-[10px] font-bold text-slate-300 uppercase tracking-wider">Statements not stored</span>
                             </div>
                         </div>
                         <p className="text-sm text-slate-400">

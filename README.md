@@ -1,45 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Unseal
 
-## Environment Variables
+Upload a bank statement PDF and see your spending, recurring charges and how many months your savings will last.
 
-Copy `.env.example` to `.env` or `.env.local` and configure your credentials:
+[Live site](https://wealth-folio-blush.vercel.app)
 
-- `NEXT_PUBLIC_FIREBASE_*`: Firebase Client SDK credentials.
-- `GROQ_API_KEY`: API key for Groq LLM inference.
-- `GROQ_MODEL`: *(Optional)* Primary Groq model used for bank statement parsing. Defaults to `openai/gpt-oss-120b`.
-- `GROQ_FAST_MODEL`: *(Optional)* Fast Groq model used for natural language smart search/filtering. Defaults to `openai/gpt-oss-20b`.
+## What it does
 
-## Getting Started
+- Opens password-protected statement PDFs. SBI statements are the tested format.
+- Turns the statement into transactions you review before saving.
+- Finds charges that repeat every month.
+- Shows monthly burn, runway and spending by category.
+- Stores money as whole paise, so totals do not drift.
 
-First, run the development server:
+## Where your data goes
+
+1. The PDF and its password go to a server action (`src/app/actions/upload-statement.ts`). They are read in memory and not saved.
+2. Emails, mobile numbers, IFSC codes and account numbers are replaced with placeholders (`src/lib/security/redactor.ts`).
+3. The remaining text goes to a model on Groq, which returns the transactions. Names inside transaction descriptions are **not** removed.
+4. The transactions you import are saved in Firestore. `firestore.rules` lets only their owner read them.
+
+## Run it locally
+
+Needs Node 20+ and pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Put these in `.env.local`:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Variable | Use |
+|---|---|
+| `NEXT_PUBLIC_FIREBASE_*` | Firebase web app config |
+| `GROQ_API_KEY` | Statement parsing and smart search |
+| `GROQ_MODEL` | Optional, defaults to `openai/gpt-oss-120b` |
+| `GROQ_FAST_MODEL` | Optional, defaults to `openai/gpt-oss-20b` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Checks
 
-## Learn More
+```bash
+pnpm test
+pnpm lint
+pnpm build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Next.js 16, React 19, TypeScript, Firebase Auth and Firestore, Groq, Tailwind CSS, Recharts.

@@ -4,27 +4,27 @@ import React from 'react';
 
 export default function FeaturesSection() {
     return (
-        <section className="py-24 px-6 bg-background-dark">
+        <section id="features" className="py-24 px-6 bg-background-dark scroll-mt-16">
             <div className="max-w-7xl mx-auto">
                 <div className="flex flex-col gap-4 mb-16 text-center">
                     <h2 className="text-white text-3xl md:text-5xl font-black leading-tight tracking-tight">
                         The Privacy-First AI Financial Engine
                     </h2>
                     <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-                        Advanced local processing meets enterprise-grade security. No cloud storage, no data mining.
+                        Your statement is read in memory and never stored. Only the transactions you import are saved to your account.
                     </p>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
-                    {/* Card 1: Bypasses PDF Encryption */}
+                    {/* Card 1: Password-protected PDFs */}
                     <div className="md:col-span-8 group glass-card rounded-2xl p-8 flex flex-col justify-between hover:border-primary/50 transition-colors cursor-default">
                         <div className="flex flex-col gap-6">
                             <div className="size-12 rounded-xl bg-primary/20 flex items-center justify-center text-primary border border-primary/30">
                                 <span className="material-symbols-outlined">lock_open</span>
                             </div>
                             <div>
-                                <h3 className="text-2xl font-bold text-white mb-3">Bypasses PDF Encryption</h3>
+                                <h3 className="text-2xl font-bold text-white mb-3">Opens Locked PDFs</h3>
                                 <p className="text-slate-400 max-w-md leading-relaxed">
-                                    Seamlessly unlock and process password-protected financial statements locally. No need to manually decrypt files—Unseal handles 256-bit AES encryption natively.
+                                    Enter the statement password once and Unseal opens the PDF while reading it. No need to remove the password first.
                                 </p>
                             </div>
                         </div>
@@ -41,7 +41,7 @@ export default function FeaturesSection() {
                         </div>
                         <h3 className="text-xl font-bold text-white mb-3">PII Redaction Layer</h3>
                         <p className="text-slate-400 text-sm leading-relaxed">
-                            Your personally identifiable information never leaves your device. Local redaction ensures your SSN and account numbers stay yours.
+                            Account numbers, phone numbers, emails and IFSC codes become placeholders before any text goes to the AI model. Names in transaction descriptions are kept.
                         </p>
                     </div>
                     {/* Card 3: Vampire Cost Detector */}

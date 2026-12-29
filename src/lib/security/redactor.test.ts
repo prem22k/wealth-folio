@@ -108,6 +108,10 @@ describe('PII Redactor', () => {
         });
     });
 
+    it('should not treat the end of a longer account number as a mobile number', () => {
+        assert.strictEqual(redactPII('A/C 39876543210'), 'A/C [ACC_NO]');
+    });
+
     describe('Mixed Content', () => {
         it('should redact multiple types of PII in one string', () => {
             const input = 'Email: test@example.com, Mobile: 9876543210, Acc: 123456789012';

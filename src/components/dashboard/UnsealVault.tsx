@@ -187,7 +187,7 @@ export default function UnsealVault() {
         <div className="w-full max-w-2xl animate-[fade-in-up_0.6s_ease-out]">
             <div className="mb-10 text-center">
                 <h1 className="text-4xl font-bold tracking-tight text-white mb-2">Secure Vault Analysis</h1>
-                <p className="text-zinc-500 font-mono text-xs tracking-widest uppercase">ENCRYPTED ENVIRONMENT • AES-256-GCM</p>
+                <p className="text-zinc-500 font-mono text-xs tracking-widest uppercase">Read in memory, never stored</p>
             </div>
 
             <div
@@ -205,7 +205,7 @@ export default function UnsealVault() {
                     {/* Badge */}
                     <div className="absolute top-8 right-8 flex items-center gap-2 rounded-full bg-emerald-950/20 border border-emerald-900/30 px-3 py-1 backdrop-blur-md">
                         <Shield className="h-3 w-3 text-emerald-500" />
-                        <span className="text-[10px] font-bold tracking-widest text-emerald-500 uppercase">End-to-End Encrypted</span>
+                        <span className="text-[10px] font-bold tracking-widest text-emerald-500 uppercase">Details removed before AI</span>
                     </div>
 
                     {/* Central Vault Door Animation */}
