@@ -90,35 +90,11 @@ export default function Login() {
                         <VampireViz />
                     </div>
                     <h1 className="text-white text-3xl xl:text-4xl 2xl:text-5xl font-black leading-tight tracking-[-0.033em]">
-                        End-to-End Encrypted Session
+                        See Where Your Money Goes
                     </h1>
                     <p className="mt-3 text-slate-400 text-base xl:text-lg max-w-sm">
-                        Your data is locked with industry-standard AES-256 encryption before it ever leaves your device.
+                        Account numbers, phone numbers and emails are removed before AI reads your statement. The statement itself is never stored.
                     </p>
-                    {/* Testimonial Glass Card */}
-                    <div className="w-full mt-6 text-left">
-                        <div className="glass-panel p-5 rounded-xl flex flex-col gap-3">
-                            <div className="flex gap-1 text-primary">
-                                <span className="material-symbols-outlined !text-sm">star</span>
-                                <span className="material-symbols-outlined !text-sm">star</span>
-                                <span className="material-symbols-outlined !text-sm">star</span>
-                                <span className="material-symbols-outlined !text-sm">star</span>
-                                <span className="material-symbols-outlined !text-sm">star</span>
-                            </div>
-                            <p className="text-white/90 italic font-medium leading-relaxed text-sm">
-                                "Finally, a dashboard that respects my data privacy. The security protocols are unmatched in the industry."
-                            </p>
-                            <div className="flex items-center gap-3 mt-1">
-                                <div className="h-8 w-8 rounded-full bg-primary/20 flex items-center justify-center border border-primary/30">
-                                    <span className="material-symbols-outlined !text-xs text-primary">verified_user</span>
-                                </div>
-                                <div>
-                                    <p className="text-sm font-bold">Alex Rivers</p>
-                                    <p className="text-xs text-slate-400">Security Engineer</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -232,12 +208,6 @@ export default function Login() {
                             Don't have an account?
                             <Link className="text-primary font-bold hover:underline ml-1" href="/register">Register</Link>
                         </p>
-                    </div>
-                    {/* Subtle Trust Footer */}
-                    <div className="mt-auto flex justify-center items-center gap-6 pt-10 text-[10px] text-slate-600 font-medium uppercase tracking-widest">
-                        <span className="flex items-center gap-1"><span className="material-symbols-outlined !text-xs">verified</span> SOC2 Compliant</span>
-                        <span className="flex items-center gap-1"><span className="material-symbols-outlined !text-xs">lock</span> GDPR Ready</span>
-                        <span className="flex items-center gap-1"><span className="material-symbols-outlined !text-xs">security</span> 256-bit AES</span>
                     </div>
                 </div>
             </div>
